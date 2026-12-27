@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Borrega | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <div class="brand"><span>&gt;_</span> borrega.dev</div>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Compact Header -->
+    <section class="hero">
+      <div>
+        <h1>Carlos Borrega</h1>
+        <p>Computer Science • Software Engineering</p>
+        <p>Focused on building reliable systems, clean APIs, and thoughtful web apps.</p>
+      </div>
+      <div class="hero-links">
+        <a href="https://github.com/borregadev" target="_blank" rel="noopener" class="btn btn-primary">GitHub</a>
+        <a href="https://linkedin.com/in/carlosborrega" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+        <a href="mailto:crborrega@gmail.com" class="btn">Email</a>
+      </div>
+    </section>
+
+    <!-- Category Filters -->
+    <section class="controls" aria-label="Project filters">
+      <div class="filter-group" id="filterGroup"></div>
+      <div class="project-count" id="projectCount">0</div>
+    </section>
+
+    <!-- Dynamic Project Grid -->
+    <section class="projects-grid" id="projectsGrid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="#" class="footer-brand" aria-label="Back to top">borrega.dev</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
