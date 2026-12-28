@@ -53,7 +53,8 @@ function setTheme(theme) {
 }
 
 // Initialize theme from localStorage or default to dark
-const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+const savedTheme = localStorage.getItem("portfolio-theme") || (prefersDark ? "dark" : "light");
 setTheme(savedTheme);
 
 themeToggle.addEventListener("click", () => {
