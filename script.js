@@ -40,6 +40,7 @@ const themeToggle = document.getElementById("themeToggle");
 const filterGroup = document.getElementById("filterGroup");
 const projectsGrid = document.getElementById("projectsGrid");
 const projectCount = document.getElementById("projectCount");
+const emailBtn = document.getElementById("emailBtn");
 
 // ===== Theme Toggle Logic =====
 const SUN_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
@@ -70,6 +71,23 @@ themeToggle.addEventListener("click", () => {
   const current = htmlEl.getAttribute("data-theme");
   setTheme(current === "dark" ? "light" : "dark");
 });
+
+// ===== Email Button (Copy on Desktop, Mailto on Mobile) =====
+if (emailBtn) {
+  emailBtn.addEventListener("click", (e) => {
+    const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    if (isMobile) return;
+
+    e.preventDefault();
+    navigator.clipboard.writeText("crborrega@gmail.com").then(() => {
+      const original = emailBtn.textContent;
+      emailBtn.textContent = "Copied!";
+      setTimeout(() => {
+        emailBtn.textContent = original;
+      }, 1800);
+    });
+  });
+}
 
 // ===== Category Filter & Rendering =====
 let activeCategory = "All";
