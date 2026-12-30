@@ -45,36 +45,30 @@ const projectCount = document.getElementById("projectCount");
 const SUN_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
 const MOON_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 
-function getTimeBasedTheme() {
-  const hour = new Date().getHours();
-  // Light mode between 07:00 and 18:59, dark mode otherwise
-  return hour >= 7 && hour < 19 ? "light" : "dark";
+const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+function getSystemTheme() {
+  return systemThemeQuery.matches ? "dark" : "light";
 }
 
-function setTheme(theme, save = false) {
+function setTheme(theme) {
   htmlEl.setAttribute("data-theme", theme);
-  if (save) {
-    localStorage.setItem("portfolio-theme", theme);
-  }
   themeToggle.innerHTML = theme === "dark" ? SUN_ICON : MOON_ICON;
   themeToggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
 }
 
-// Initialize: use saved manual override if present, otherwise follow time of day
-const savedTheme = localStorage.getItem("portfolio-theme");
-setTheme(savedTheme || getTimeBasedTheme());
+// Initialize to the system theme on load/refresh
+setTheme(getSystemTheme());
 
-// Keep checking every minute if the user hasn't manually overridden it
-setInterval(() => {
-  if (!localStorage.getItem("portfolio-theme")) {
-    setTheme(getTimeBasedTheme());
-  }
-}, 60 * 1000);
+// Follow live changes to the system theme
+systemThemeQuery.addEventListener("change", (e) => {
+  setTheme(e.matches ? "dark" : "light");
+});
 
-// Manual toggle saves the user's choice
+// Manual toggle for the current session only (no localStorage)
 themeToggle.addEventListener("click", () => {
   const current = htmlEl.getAttribute("data-theme");
-  setTheme(current === "dark" ? "light" : "dark", true);
+  setTheme(current === "dark" ? "light" : "dark");
 });
 
 // ===== Category Filter & Rendering =====
